@@ -10,18 +10,19 @@ import os
 import sys
 
 RECIPE = """GOLDEN OAT FRITTERS WITH GARLICKY YOGURT DIP
-Fritters: 40g rolled oats, 2 eggs, 20g grated cheddar, 1/2 tsp smoked paprika, salt, black pepper. Dip: 150g Greek yogurt, 1 garlic clove, a pinch of chilli flakes. Fry in 1 tbsp oil.
-1. Heat the oil in a pan on medium-high. 2. Beat the eggs, stir in the oats, cheddar, paprika, salt and pepper. 3. Spoon 4 rough fritters in, flatten, fry 3 min until golden underneath, then flip and fry 2 min more. 4. Mix the yogurt, crushed garlic, chilli and a pinch of salt; serve hot fritters with the cool dip.
-Crisp outside, soft and cheesy inside, with a cool creamy dip to dunk in.
-~35g protein per serving (2 eggs ~12g, yogurt ~15g, oats ~5g, cheddar ~5g). One pan, 8 minutes, cheap as chips."""
+Fritters: 40g rolled oats, 2 eggs, 20g grated cheddar, 1/2 tsp smoked paprika, salt, black pepper. Dip: 150g Greek yogurt, 1 garlic clove, chilli flakes. Fry in 1 tbsp oil.
+1. Heat the oil in the pan on medium-high. 2. Beat the eggs in the bowl you'll eat from, stir in the oats, cheddar, paprika, salt and pepper. 3. Spoon in 4 rough fritters, flatten, fry 3 min until golden, flip and fry 2 min more. 4. Crush the garlic over the yogurt tub, add chilli and a pinch of salt; serve hot fritters with the dip straight from the tub.
+Crisp outside, soft and cheesy inside.
+~35g protein per serving (2 eggs ~12g, yogurt ~15g, oats ~5g, cheddar ~5g). One bowl, one pan — and the bowl is your plate, so nothing extra to wash. 8 minutes."""
 
 # Every element the brief requires, checked by --check.
-# v3: 4 steps (was 6 in v1, 5 in v2); frozen mixed veg dropped — the v2
-# judge flagged it as a sogginess risk, and dropping it also makes the
-# recipe cheaper and simpler. Total time is honestly 8 minutes now
-# (~1 min heat/mix + 5 min fry + ~1 min dip/serve, pan heats while mixing),
-# matching the baseline scramble. "5." and "1/2 cup frozen mixed veg"
-# honestly removed; "10 minutes" replaced by "8 minutes".
+# v4: washing-up attack — eggs beaten in the bowl you eat from ("that
+# bowl is your plate"), dip made and served straight from the yogurt tub
+# (garlic crushed over it, chilli on top, no extra bowl). Step 4 reworded
+# accordingly; "One bowl, one pan — and the bowl is your plate, so nothing
+# extra to wash." replaces "One pan, ... cheap as chips." REQUIRED list
+# unchanged: "One pan" still matches as a substring of "One bowl, one pan",
+# all 20 elements still present, 4 steps, 8 minutes, same amounts/protein.
 REQUIRED = [
     "40g rolled oats", "2 eggs", "20g grated cheddar",  # fritter base
     "1/2 tsp smoked paprika",
